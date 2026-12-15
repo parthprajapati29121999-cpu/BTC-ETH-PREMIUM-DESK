@@ -116,7 +116,7 @@ th.askc,td.askc{color:var(--loss)}
     <button class="primary" id="btnLive" type="button">Connect live (websocket)</button>
     <button id="btnSample" type="button">Use sample data</button>
   </div>
-  <details id="pasteBox">
+  <details id="pasteBox" style="display:none" hidden>
     <summary>Live connection blocked? Paste Delta JSON instead</summary>
     <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
       <div class="note">Open <a id="feedLink" href="https://api.india.delta.exchange/v2/tickers?contract_types=call_options,put_options&underlying_asset_symbols=BTC" target="_blank" rel="noopener">the Delta India options feed</a> in a new tab, copy everything, paste below.</div>
@@ -384,7 +384,7 @@ function fetchLive(){
     setStatus('<b>Live</b> · connected to Delta India · waiting for ticks…');
   }).catch(function(){
     stopLive();
-    setStatus('<span class="badge">'+(S.source==='live'?'Live (stale)':'Sample data')+'</span> Live connection did not work here (this view blocks outside connections). Open the standalone file in your browser, or paste the JSON below.',true);
+    setStatus('<span class="badge">'+(S.source==='live'?'Live (stale)':'Sample data')+'</span> Live connection did not work. Check your internet, then press "Connect live (websocket)".',true);
     $('pasteBox').open=true;
   });
 }
@@ -912,7 +912,7 @@ fetchLive();
 <div id="updBar" role="status"><span>Navu version aavyu chhe</span><button type="button" id="updBtn">Update karo</button></div>
 <script>
 /* ---- auto-update (PWA) ---- */
-var APP_BUILD='2026-12-15.3';
+var APP_BUILD='2026-12-15.4';
 (function(){
   var bar=document.getElementById('updBar');
   document.getElementById('updBtn').onclick=function(){location.reload()};
