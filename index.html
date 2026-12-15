@@ -8,6 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="icons/crypto-192.png">
 <link rel="apple-touch-icon" href="icons/crypto-apple-180.png">
+<script>try{var _t=localStorage.getItem("btcdesk.theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
 <title>BTC Premium Desk V13 Pro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -106,7 +107,7 @@ th.askc,td.askc{color:var(--loss)}
 <div class="wrap">
   <header style="display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between">
     <div style="display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center"><h1><span id="assetName">BTC</span> Premium Desk</h1>
-      <div class="tabs" id="assetTabs" role="tablist" aria-label="Underlying"><button type="button" data-asset="BTC">BTC</button><button type="button" data-asset="ETH">ETH</button></div></div>
+      <div class="tabs" id="assetTabs" role="tablist" aria-label="Underlying"><button type="button" data-asset="BTC">BTC</button><button type="button" data-asset="ETH">ETH</button></div><button type="button" id="themeBtn" aria-label="Switch theme" style="padding:6px 14px;font-weight:600"></button></div>
     <div class="spotbox"><span class="lbl"><span id="assetLbl">BTC</span> spot <span id="spotTag" class="badge" style="margin-left:6px"></span></span><b id="spot">–</b><div class="ref" id="ref"></div></div>
   </header>
 
@@ -908,11 +909,26 @@ drawPay();
 fetchLive();
 })();
 </script>
+<script>
+(function(){
+  var btn=document.getElementById('themeBtn'),root=document.documentElement,meta=document.querySelector('meta[name="theme-color"]');
+  function cur(){var t=root.getAttribute('data-theme');if(t==='light'||t==='dark')return t;return (window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}
+  function paint(){var t=cur();btn.textContent=t==='dark'?'\u2600\uFE0F Light':'\uD83C\uDF19 Dark';btn.title='Switch to '+(t==='dark'?'light':'dark')+' theme';if(meta)meta.setAttribute('content',t==='dark'?'#0B131A':'#E8EDF1')}
+  btn.addEventListener('click',function(){
+    var n=cur()==='dark'?'light':'dark';root.setAttribute('data-theme',n);
+    try{localStorage.setItem('btcdesk.theme',n)}catch(e){}
+    paint();
+    try{drawPay()}catch(e){}
+    try{if(document.querySelector('.modal:not([hidden])'))drawModal()}catch(e){}
+  });
+  paint();
+})();
+</script>
 <style>#updBar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9999;display:none;align-items:center;justify-content:space-between;gap:10px;background:var(--accent);color:var(--accent-ink);padding:10px 14px;border-radius:8px;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.35)}#updBar button{background:var(--accent-ink);color:var(--accent);border:0;font-weight:700}</style>
 <div id="updBar" role="status"><span>Navu version aavyu chhe</span><button type="button" id="updBtn">Update karo</button></div>
 <script>
 /* ---- auto-update (PWA) ---- */
-var APP_BUILD='2026-12-15.6';
+var APP_BUILD='2026-12-15.7';
 (function(){
   var bar=document.getElementById('updBar');
   document.getElementById('updBtn').onclick=function(){location.reload()};
