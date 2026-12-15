@@ -114,7 +114,7 @@ th.askc,td.askc{color:var(--loss)}
     <div class="grow status" id="status">Loading…</div>
     <label class="fl" style="flex-direction:row;align-items:center;gap:6px"><span class="lbl">Contracts (Leg 1)</span><input type="number" id="qty" min="1" step="100" value="1000" style="width:90px"></label>
     <button class="primary" id="btnLive" type="button">Connect live (websocket)</button>
-    <button id="btnSample" type="button">Use sample data</button>
+    <button id="btnSample" type="button" style="display:none" hidden>Use sample data</button>
   </div>
   <details id="pasteBox" style="display:none" hidden>
     <summary>Live connection blocked? Paste Delta JSON instead</summary>
@@ -912,7 +912,7 @@ fetchLive();
 <div id="updBar" role="status"><span>Navu version aavyu chhe</span><button type="button" id="updBtn">Update karo</button></div>
 <script>
 /* ---- auto-update (PWA) ---- */
-var APP_BUILD='2026-12-15.4';
+var APP_BUILD='2026-12-15.5';
 (function(){
   var bar=document.getElementById('updBar');
   document.getElementById('updBtn').onclick=function(){location.reload()};
